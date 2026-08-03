@@ -1,60 +1,69 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import { Body, EclipticLongitude, SunPosition, SiderealTime, AstroTime } from 'astronomy-engine';
 
 // Zodiac signs list and details
 export const ZODIAC_SIGNS = [
-  { name: '白羊座', english: 'Aries', symbol: '♈', start: 0, end: 30, element: 'Fire', quality: 'Cardinal', color: '#ffaa00' },
-  { name: '金牛座', english: 'Taurus', symbol: '♉', start: 30, end: 60, element: 'Earth', quality: 'Fixed', color: '#118a7e' },
-  { name: '雙子座', english: 'Gemini', symbol: '♊', start: 60, end: 90, element: 'Air', quality: 'Mutable', color: '#00f0ff' },
-  { name: '巨蟹座', english: 'Cancer', symbol: '♋', start: 90, end: 120, element: 'Water', quality: 'Cardinal', color: '#bd5eff' },
-  { name: '獅子座', english: 'Leo', symbol: '♌', start: 120, end: 150, element: 'Fire', quality: 'Fixed', color: '#ff7700' },
-  { name: '處女座', english: 'Virgo', symbol: '♍', start: 150, end: 180, element: 'Earth', quality: 'Mutable', color: '#00e5a3' },
-  { name: '天秤座', english: 'Libra', symbol: '♎', start: 180, end: 210, element: 'Air', quality: 'Cardinal', color: '#00bcff' },
-  { name: '天蠍座', english: 'Scorpio', symbol: '♏', start: 210, end: 240, element: 'Water', quality: 'Fixed', color: '#3f00ff' },
-  { name: '射手座', english: 'Sagittarius', symbol: '♐', start: 240, end: 270, element: 'Fire', quality: 'Mutable', color: '#ffa600' },
-  { name: '摩羯座', english: 'Capricorn', symbol: '♑', start: 270, end: 300, element: 'Earth', quality: 'Cardinal', color: '#10635b' },
-  { name: '水瓶座', english: 'Aquarius', symbol: '♒', start: 300, end: 330, element: 'Air', quality: 'Fixed', color: '#005cff' },
-  { name: '雙魚座', english: 'Pisces', symbol: '♓', start: 330, end: 360, element: 'Water', quality: 'Mutable', color: '#9d00ff' }
+  { name: '?賜?摨?, english: 'Aries', symbol: '??, start: 0, end: 30, element: 'Fire', quality: 'Cardinal', color: '#ffaa00' },
+  { name: '??摨?, english: 'Taurus', symbol: '??, start: 30, end: 60, element: 'Earth', quality: 'Fixed', color: '#118a7e' },
+  { name: '??摨?, english: 'Gemini', symbol: '??, start: 60, end: 90, element: 'Air', quality: 'Mutable', color: '#00f0ff' },
+  { name: '撌刻摨?, english: 'Cancer', symbol: '??, start: 90, end: 120, element: 'Water', quality: 'Cardinal', color: '#bd5eff' },
+  { name: '??摨?, english: 'Leo', symbol: '??, start: 120, end: 150, element: 'Fire', quality: 'Fixed', color: '#ff7700' },
+  { name: '?戊摨?, english: 'Virgo', symbol: '??, start: 150, end: 180, element: 'Earth', quality: 'Mutable', color: '#00e5a3' },
+  { name: '憭拍坐摨?, english: 'Libra', symbol: '??, start: 180, end: 210, element: 'Air', quality: 'Cardinal', color: '#00bcff' },
+  { name: '憭抵?摨?, english: 'Scorpio', symbol: '??, start: 210, end: 240, element: 'Water', quality: 'Fixed', color: '#3f00ff' },
+  { name: '撠?摨?, english: 'Sagittarius', symbol: '??, start: 240, end: 270, element: 'Fire', quality: 'Mutable', color: '#ffa600' },
+  { name: '?拍劑摨?, english: 'Capricorn', symbol: '??, start: 270, end: 300, element: 'Earth', quality: 'Cardinal', color: '#10635b' },
+  { name: '瘞渡摨?, english: 'Aquarius', symbol: '??, start: 300, end: 330, element: 'Air', quality: 'Fixed', color: '#005cff' },
+  { name: '??摨?, english: 'Pisces', symbol: '??, start: 330, end: 360, element: 'Water', quality: 'Mutable', color: '#9d00ff' }
 ];
 
 export const PLANETS_METADATA = {
-  Sun: { name: '太陽', english: 'Sun', symbol: '☉', color: '#ffcc00' },
-  Moon: { name: '月亮', english: 'Moon', symbol: '☽', color: '#cccccc' },
-  Mercury: { name: '水星', english: 'Mercury', symbol: '☿', color: '#00e5ff' },
-  Venus: { name: '金星', english: 'Venus', symbol: '♀', color: '#ff99cc' },
-  Mars: { name: '火星', english: 'Mars', symbol: '♂', color: '#ff3333' },
-  Jupiter: { name: '木星', english: 'Jupiter', symbol: '♃', color: '#ff9900' },
-  Saturn: { name: '土星', english: 'Saturn', symbol: '♄', color: '#aaaa66' },
-  Uranus: { name: '天王星', english: 'Uranus', symbol: '♅', color: '#66ccff' },
-  Neptune: { name: '海王星', english: 'Neptune', symbol: '♆', color: '#3366ff' },
-  Pluto: { name: '冥王星', english: 'Pluto', symbol: '♇', color: '#9933ff' }
+  Sun: { name: '憭芷', english: 'Sun', symbol: '??, color: '#ffcc00' },
+  Moon: { name: '?漁', english: 'Moon', symbol: '??, color: '#cccccc' },
+  Mercury: { name: '瘞湔?', english: 'Mercury', symbol: '??, color: '#00e5ff' },
+  Venus: { name: '??', english: 'Venus', symbol: '?', color: '#ff99cc' },
+  Mars: { name: '?急?', english: 'Mars', symbol: '??, color: '#ff3333' },
+  Jupiter: { name: '?冽?', english: 'Jupiter', symbol: '??, color: '#ff9900' },
+  Saturn: { name: '??', english: 'Saturn', symbol: '??, color: '#aaaa66' },
+  Uranus: { name: '憭拍???, english: 'Uranus', symbol: '??, color: '#66ccff' },
+  Neptune: { name: '瘚瑞???, english: 'Neptune', symbol: '??, color: '#3366ff' },
+  Pluto: { name: '?亦???, english: 'Pluto', symbol: '??, color: '#9933ff' }
 };
 
 export const ASPECTS_METADATA = [
-  { name: '合相', angle: 0, orb: 8, symbol: '☌', color: '#ffcc00', stroke: 'solid', description: '融合與強化能量' },
-  { name: '六分相', angle: 60, orb: 6, symbol: '⚹', color: '#00e5ff', stroke: 'dashed', description: '和諧與發展機會' },
-  { name: '四分相', angle: 90, orb: 8, symbol: '□', color: '#ff3333', stroke: 'solid', description: '張力與成長挑戰' },
-  { name: '三分相', angle: 120, orb: 8, symbol: '△', color: '#bd5eff', stroke: 'solid', description: '順暢與天賦能量' },
-  { name: '對分相', angle: 180, orb: 8, symbol: '☍', color: '#ff7700', stroke: 'solid', description: '對立與關係投射' }
+  { name: '?', angle: 0, orb: 8, symbol: '??, color: '#ffcc00', stroke: 'solid', description: '???撥??? },
+  { name: '?剖???, angle: 60, orb: 6, symbol: '??, color: '#00e5ff', stroke: 'dashed', description: '?咩?撅??? },
+  { name: '????, angle: 90, orb: 8, symbol: '??, color: '#ff3333', stroke: 'solid', description: '撘萄????瑟??? },
+  { name: '銝???, angle: 120, orb: 8, symbol: '??, color: '#bd5eff', stroke: 'solid', description: '??予鞈西?? },
+  { name: '撠???, angle: 180, orb: 8, symbol: '??, color: '#ff7700', stroke: 'solid', description: '撠???靽?撠? }
 ];
 
 export const MAJOR_CITIES = [
-  { name: '台北市', country: '台灣', lat: 25.033, lon: 121.565, timezone: 8 },
-  { name: '新北市', country: '台灣', lat: 25.016, lon: 121.462, timezone: 8 },
-  { name: '台中市', country: '台灣', lat: 24.147, lon: 120.673, timezone: 8 },
-  { name: '台南市', country: '台灣', lat: 22.990, lon: 120.200, timezone: 8 },
-  { name: '高雄市', country: '台灣', lat: 22.627, lon: 120.301, timezone: 8 },
-  { name: '東京', country: '日本', lat: 35.676, lon: 139.650, timezone: 9 },
-  { name: '首爾', country: '韓國', lat: 37.566, lon: 126.978, timezone: 9 },
-  { name: '北京', country: '中國', lat: 39.904, lon: 116.407, timezone: 8 },
-  { name: '上海', country: '中國', lat: 31.230, lon: 121.473, timezone: 8 },
-  { name: '香港', country: '香港', lat: 22.319, lon: 114.169, timezone: 8 },
-  { name: '新加坡', country: '新加坡', lat: 1.352, lon: 103.820, timezone: 8 },
-  { name: '倫敦', country: '英國', lat: 51.507, lon: -0.128, timezone: 0 },
-  { name: '巴黎', country: '法國', lat: 48.856, lon: 2.352, timezone: 1 },
-  { name: '紐約', country: '美國', lat: 40.712, lon: -74.006, timezone: -5 },
-  { name: '洛杉磯', country: '美國', lat: 34.052, lon: -118.243, timezone: -8 },
-  { name: '舊金山', country: '美國', lat: 37.774, lon: -122.419, timezone: -8 },
-  { name: '雪梨', country: '澳洲', lat: -33.868, lon: 151.209, timezone: 10 }
+  { name: '?啣?撣?, country: '?啁', lat: 25.033, lon: 121.565, timezone: 8 },
+  { name: '?啣?撣?, country: '?啁', lat: 25.016, lon: 121.462, timezone: 8 },
+  { name: '?唬葉撣?, country: '?啁', lat: 24.147, lon: 120.673, timezone: 8 },
+  { name: '?啣?撣?, country: '?啁', lat: 22.990, lon: 120.200, timezone: 8 },
+  { name: '擃?撣?, country: '?啁', lat: 22.627, lon: 120.301, timezone: 8 },
+  { name: '?曹漪', country: '?交', lat: 35.676, lon: 139.650, timezone: 9 },
+  { name: '擐', country: '??', lat: 37.566, lon: 126.978, timezone: 9 },
+  { name: '?漪', country: '銝剖?', lat: 39.904, lon: 116.407, timezone: 8 },
+  { name: '銝絲', country: '銝剖?', lat: 31.230, lon: 121.473, timezone: 8 },
+  { name: '擐葛', country: '擐葛', lat: 22.319, lon: 114.169, timezone: 8 },
+  { name: '?啣???, country: '?啣???, lat: 1.352, lon: 103.820, timezone: 8 },
+  { name: '?急', country: '?勗?', lat: 51.507, lon: -0.128, timezone: 0 },
+  { name: '撌湧?', country: '瘜?', lat: 48.856, lon: 2.352, timezone: 1 },
+  { name: '蝝?', country: '蝢?', lat: 40.712, lon: -74.006, timezone: -5 },
+  { name: '瘣?蝤?, country: '蝢?', lat: 34.052, lon: -118.243, timezone: -8 },
+  { name: '??撅?, country: '蝢?', lat: 37.774, lon: -122.419, timezone: -8 },
+  { name: '?芣◢', country: '瞉單散', lat: -33.868, lon: 151.209, timezone: 10 }
 ];
 
 // Helper to normalize degree to [0, 360)
@@ -74,7 +83,7 @@ export function getZodiacDetails(longitude) {
     ...sign,
     degrees: deg,
     minutes: min,
-    formatted: `${deg}° ${sign.name} ${min}'`
+    formatted: `${deg}簞 ${sign.name} ${min}'`
   };
 }
 

@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React from 'react';
 import { ZODIAC_SIGNS, PLANETS_METADATA, normalizeAngle } from '../utils/astrology';
 
@@ -213,7 +222,7 @@ export default function ChartWheel({ chartData, transitData = null, onHover = nu
             fontSize="7"
             fontWeight="bold"
           >
-            ℞
+            ??
           </text>
         )}
       </g>
@@ -274,7 +283,7 @@ export default function ChartWheel({ chartData, transitData = null, onHover = nu
               fontSize="7"
               fontWeight="bold"
             >
-              ℞
+              ??
             </text>
           )}
         </g>

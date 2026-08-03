@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React, { useState, useEffect } from 'react';
 import ChartWheel from './ChartWheel';
 import { calculateNatalChart, calculateSynastryAspects, MAJOR_CITIES, normalizeAngle } from '../utils/astrology';
@@ -16,7 +25,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
   const { dateStr: todayDate, timeStr: todayTime } = getNowStrings();
 
   const [formData, setFormData] = useState({
-    name: '古典占星探索者',
+    name: '?文???Ｙ揣??,
     date: '2000-01-01',
     time: '12:00',
     cityIndex: '0',
@@ -105,11 +114,11 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
     const tzNum = parseFloat(formData.timezone);
 
     if (isNaN(latNum) || isNaN(lonNum) || isNaN(tzNum)) {
-      alert('請檢查輸入的數值是否正確');
+      alert('隢炎?亥撓?亦??詨潭?行迤蝣?);
       return;
     }
 
-    const cityName = formData.isManual ? '自訂坐標' : MAJOR_CITIES[Number(formData.cityIndex)].name;
+    const cityName = formData.isManual ? '?芾???' : MAJOR_CITIES[Number(formData.cityIndex)].name;
 
     const data = {
       type: 'transit',
@@ -137,8 +146,8 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
     if (!displayItem) {
       return (
         <div className="details-glow-box" style={{ borderLeftColor: 'rgba(255, 255, 255, 0.15)' }}>
-          <h4>✧ 流年預測與運勢詳解</h4>
-          <p>在左側雙重星盤（內圈為你的本命盤，外圈為流年行星）中點擊流年相位線，或選取下方列表中的流年項目，此處將展示其運勢預測與行動指南。</p>
+          <h4>??瘚僑?葫???Ｚ底閫?/h4>
+          <p>?典椰?湧????歹??批??箔???賜嚗??瘚僑銵?嚗葉暺?瘚僑?訾?蝺?????孵?銵其葉??撟湧??殷?甇方?撠?蝷箏??葫??????/p>
         </div>
       );
     }
@@ -151,11 +160,11 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
         <div className="details-glow-box" style={{ borderLeftColor: asp.color }}>
           <h4>
             <span style={{ color: asp.color }}>{asp.aspectSymbol}</span>
-            流年 {asp.p1Name} 影響 你的本命 {asp.p2Name} ({asp.aspectName} - {asp.exactAngle.toFixed(1)}°)
+            瘚僑 {asp.p1Name} 敶梢 雿??砍 {asp.p2Name} ({asp.aspectName} - {asp.exactAngle.toFixed(1)}簞)
           </h4>
-          <p><strong>運勢分析：</strong>{forecastText || `此時流年 ${asp.p1Name} 與你的本命 ${asp.p2Name} 呈 ${asp.aspectName}，促使你在相關的生活領域進行思維轉化或採取行動。`}</p>
+          <p><strong>???嚗?/strong>{forecastText || `甇斗?瘚僑 ${asp.p1Name} ?????${asp.p2Name} ??${asp.aspectName}嚗?雿蹂??函???暑???脰??雁頧?????}</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            <strong>相位意義：</strong>{asp.description}
+            <strong>?訾??儔嚗?/strong>{asp.description}
           </p>
         </div>
       );
@@ -171,11 +180,11 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
         <div className="details-glow-box" style={{ borderLeftColor: displayItem.data.color }}>
           <h4>
             <span style={{ color: displayItem.data.color }}>{displayItem.data.symbol}</span>
-            當前流年 {pName} 運行於 {zName}
+            ?嗅?瘚僑 {pName} ????{zName}
           </h4>
-          <p><strong>天象氣氛：</strong>{signText ? signText.replace('你具有', '集體意識在此時傾向於').replace('你將', '大眾傾向於') : '正在為整個社會背景帶來特殊的心理能量氣候。'}</p>
+          <p><strong>憭抵情瘞??嚗?/strong>{signText ? signText.replace('雿??, '?????冽迨??').replace('雿?', '憭抒?曉???) : '甇??箸?冗???臬葆靘畾?敹??賡?瘞??}</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-            流年行星代表當前大宇宙的行星背景氣候。它穿行於黃道星座時，會向所有人播撒對應星座的能量調性。
+            瘚僑銵?隞?”?嗅?憭批?摰?銵??瘞??蝛輯??潮???摨扳?嚗????犖?剜?撠??漣??矽?扼?
           </p>
         </div>
       );
@@ -191,11 +200,11 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
           {/* Birth Info */}
           <div>
             <h3 style={{ borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', marginBottom: '1rem', color: 'var(--neon-cyan)' }}>
-              1. 本命星盤配置 (內圈)
+              1. ?砍??蔭 (?批?)
             </h3>
             <div className="form-grid">
               <div className="form-group">
-                <label>姓名</label>
+                <label>憪?</label>
                 <input
                   type="text"
                   name="name"
@@ -206,7 +215,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>出生日期</label>
+                <label>?箇??交?</label>
                 <input
                   type="date"
                   name="date"
@@ -217,7 +226,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>出生時間</label>
+                <label>?箇???</label>
                 <input
                   type="time"
                   name="time"
@@ -237,7 +246,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                   checked={formData.isManual}
                   onChange={handleChange}
                 />
-                手動輸入出生地坐標
+                ??頛詨?箇??啣?璅?
               </label>
               {!formData.isManual ? (
                 <select
@@ -259,7 +268,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                     name="lat"
                     value={formData.lat}
                     onChange={handleChange}
-                    placeholder="緯度"
+                    placeholder="蝺臬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -268,7 +277,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                     name="lon"
                     value={formData.lon}
                     onChange={handleChange}
-                    placeholder="經度"
+                    placeholder="蝬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -277,7 +286,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                     name="timezone"
                     value={formData.timezone}
                     onChange={handleChange}
-                    placeholder="時差"
+                    placeholder="?榆"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -289,10 +298,10 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
           {/* Transit Date Info */}
           <div>
             <h3 style={{ borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', marginBottom: '1rem', color: 'var(--neon-purple)' }}>
-              2. 預測行運時間 (外圈)
+              2. ?葫銵??? (憭?)
             </h3>
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label>預測目標日期</label>
+              <label>?葫?格??交?</label>
               <input
                 type="date"
                 name="transitDate"
@@ -303,7 +312,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
               />
             </div>
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label>預測目標時間</label>
+              <label>?葫?格???</label>
               <input
                 type="time"
                 name="transitTime"
@@ -314,22 +323,22 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
               />
             </div>
             <div className="form-group">
-              <label>宮位制選擇</label>
+              <label>摰桐??園??/label>
               <select
                 name="houseSystem"
                 value={formData.houseSystem}
                 onChange={handleChange}
                 className="cosmic-select"
               >
-                <option value="Porphyry">波菲里制 (Porphyry)</option>
-                <option value="Equal">等宮制 (Equal)</option>
+                <option value="Porphyry">瘜Ｚ? (Porphyry)</option>
+                <option value="Equal">蝑悅??(Equal)</option>
               </select>
             </div>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid var(--border-glass)', paddingTop: '1.2rem', marginTop: '1rem' }}>
-          <button type="submit" className="cosmic-btn">繪製行運預測圖</button>
+          <button type="submit" className="cosmic-btn">蝜芾ˊ銵??葫??/button>
         </div>
       </form>
 
@@ -350,9 +359,9 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
 
           <div className="chart-report-container">
             <div className="glass-card">
-              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem' }}>♄ 行運預測：{formData.name}</h3>
+              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem' }}>??銵??葫嚗formData.name}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1.2rem' }}>
-                本命盤：{natalChart.birthDateLocal} | 行運預測時間：{formData.transitDate} {formData.transitTime}
+                ?砍?歹?{natalChart.birthDateLocal} | 銵??葫??嚗formData.transitDate} {formData.transitTime}
               </p>
               
               {renderDetailsPanel()}
@@ -364,13 +373,13 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                   className={`report-tab-btn ${activeTab === 'aspects' ? 'active' : ''}`}
                   onClick={() => setActiveTab('aspects')}
                 >
-                  活躍流年相位 ({transitAspects.length})
+                  瘣餉?瘚僑?訾? ({transitAspects.length})
                 </button>
                 <button
                   className={`report-tab-btn ${activeTab === 'transitPlanets' ? 'active' : ''}`}
                   onClick={() => setActiveTab('transitPlanets')}
                 >
-                  當前流年星點
+                  ?嗅?瘚僑??
                 </button>
               </div>
 
@@ -378,7 +387,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                 <div className="aspects-list">
                   {transitAspects.length === 0 ? (
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center', padding: '1rem' }}>
-                      此時流年行星對你的本命盤無顯著的主要相位衝突或增益。
+                      甇斗?瘚僑銵?撠???賜?⊿＊??銝餉??訾?銵?????
                     </p>
                   ) : (
                     transitAspects.map((asp, idx) => (
@@ -390,12 +399,12 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                       >
                         <div className="aspect-title">
                           <span className="names">
-                            <span style={{ color: '#00f0ff' }}>流年 {asp.p1Symbol} {asp.p1Name}</span>
+                            <span style={{ color: '#00f0ff' }}>瘚僑 {asp.p1Symbol} {asp.p1Name}</span>
                             <span style={{ color: asp.color }}>{asp.aspectSymbol} {asp.aspectName}</span>
-                            <span style={{ color: natalChart.planets[asp.p2].color }}>本命 {asp.p2Symbol} {asp.p2Name}</span>
+                            <span style={{ color: natalChart.planets[asp.p2].color }}>?砍 {asp.p2Symbol} {asp.p2Name}</span>
                           </span>
                           <span className="aspect-badge" style={{ backgroundColor: `${asp.color}15`, color: asp.color, border: `1px solid ${asp.color}33` }}>
-                            {asp.exactAngle.toFixed(1)}°
+                            {asp.exactAngle.toFixed(1)}簞
                           </span>
                         </div>
                         <p className="aspect-desc">
@@ -412,10 +421,10 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                   <table className="astro-table">
                     <thead>
                       <tr>
-                        <th>流年天體</th>
-                        <th>黃道位置</th>
-                        <th>本命宮位影響</th>
-                        <th>逆行狀態</th>
+                        <th>瘚僑憭拚?</th>
+                        <th>暺?雿蔭</th>
+                        <th>?砍摰桐?敶梢</th>
+                        <th>?????/th>
                       </tr>
                     </thead>
                     <tbody>
@@ -431,9 +440,9 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
                               {p.symbol} {p.name}
                             </td>
                             <td>{p.zodiac.formatted}</td>
-                            <td>進入本命第 {natalHouse} 宮</td>
+                            <td>?脣?砍蝚?{natalHouse} 摰?/td>
                             <td style={{ color: p.isRetrograde ? '#ff3333' : '#00e5a3' }}>
-                              {p.isRetrograde ? '逆行 ℞' : '順行'}
+                              {p.isRetrograde ? '?? ?? : '??'}
                             </td>
                           </tr>
                         );
@@ -447,20 +456,20 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
         </div>
       )}
 
-      {/* 行運星曜脈動預報 (算出來的動態總結 - 約1000字) */}
+      {/* 銵?????? (蝞靘???蝮賜? - 蝝?000摮? */}
       {transitAspects && (() => {
         const report = generateTransitOracle(transitAspects);
         if (!report) return null;
         return (
           <div className="glass-card" style={{ marginTop: '2.5rem', border: '1px solid rgba(0, 240, 255, 0.2)', background: 'linear-gradient(135deg, rgba(15, 10, 30, 0.7) 0%, rgba(10, 20, 35, 0.7) 100%)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.8rem', marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>✦</span>
+              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>??/span>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', margin: 0, fontSize: '1.25rem', letterSpacing: '0.05em' }}>
                   {report.title}
                 </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
-                  根據流年星體交互相位精密演算之時空運勢整合報告
+                  ?寞?瘚僑??鈭支??訾?蝎曉?瞍?銋?蝛粹??Ｘ???
                 </p>
               </div>
             </div>
@@ -469,7 +478,7 @@ export default function TransitView({ onSaveHistory, loadedItem }) {
               {report.sections.map((sec, idx) => (
                 <div key={idx} style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '1.2rem', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
                   <h4 style={{ color: 'var(--neon-cyan)', marginBottom: '0.6rem', fontSize: '0.95rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.7rem' }}>◆</span> {sec.header}
+                    <span style={{ fontSize: '0.7rem' }}>??/span> {sec.header}
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                     {sec.content.split('\n').filter(p => p.trim()).map((pText, pIdx) => (

@@ -1,13 +1,22 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React, { useState } from 'react';
 
 export default function TutorialView() {
   const [activeSection, setActiveSection] = useState('history');
 
   const sections = [
-    { id: 'history', label: '1. 歷史源流與《占星四書》' },
-    { id: 'philosophy', label: '2. 古典四大元素與物理哲學' },
-    { id: 'math', label: '3. 坐標天文學與 ASC/MC 三角公式' },
-    { id: 'houses', label: '4. 宮位分區幾何學 (Equal / Porphyry)' }
+    { id: 'history', label: '1. 甇瑕皞??????詻? },
+    { id: 'philosophy', label: '2. ?文?之????摮? },
+    { id: 'math', label: '3. ??憭拇?摮貉? ASC/MC 銝??砍?' },
+    { id: 'houses', label: '4. 摰桐???撟曆?摮?(Equal / Porphyry)' }
   ];
 
   const handleScrollTo = (id) => {
@@ -24,7 +33,7 @@ export default function TutorialView() {
       <div className="chart-wheel-container" style={{ top: '6rem', alignSelf: 'start', zIndex: 10 }}>
         <div className="glass-card" style={{ width: '100%', maxWidth: '300px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <h3 style={{ fontFamily: 'var(--font-serif)', borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', marginBottom: '0.8rem', color: 'var(--neon-gold)' }}>
-            文獻大綱
+            ?憭抒雇
           </h3>
           {sections.map(sec => (
             <button
@@ -53,150 +62,150 @@ export default function TutorialView() {
         {/* Section 1 */}
         <section id="sec-history" className="glass-card" style={{ marginBottom: '2rem' }}>
           <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', marginBottom: '1.2rem', fontSize: '1.8rem' }}>
-            一、 西洋占星之歷史源流與《占星四書》
+            銝??镼踵???銋風?脫?瘚??????詻?
           </h2>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            西洋占星術（Western Astrology）的歷史脈絡可追溯至西元前兩千年美索不達米亞（Mesopotamia）平原的兩河流域文化。
-            古巴比倫人通過長期的夜空觀測，建立了最早的「國家級天象預警系統」，用以預測君王吉凶、農作物豐收及戰爭動態。
-            隨著波斯帝國的擴張，巴比倫的曆法與黃道概念傳入埃及與希臘，並在西元前四世紀希臘化時代（Hellenistic period）經歷了關鍵的整合，
-            形成了以「個人出生星盤（Natal Horoscope）」為核心的現代占星雛形。
+            镼踵???銵?Western Astrology嚗?甇瑕?窗?航蕭皞航镼踹???僑蝢揣銝?蝐喃?嚗esopotamia嚗像???拇眾瘚?????
+            ?文毀瘥思犖???瑟???蝛箄?皜穿?撱箇?鈭??拍???摰嗥?憭抵情?郎蝟餌絞???其誑?葫????噙雿鞊??剖???
+            ?刻?瘜Ｘ撣??撘蛛?撌湔??怎???????敹萄?亙???撣?嚗蒂?刻正????蝝撣???隞??Hellenistic period嚗?甇瑚?????
+            敶Ｘ?鈭誑?犖?箇??嚗atal Horoscope嚗?詨??隞????敶Ｕ?
           </p>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            西元二世紀，生活在埃及亞歷山大港的偉大天文學家與數學家**克勞狄烏斯·托勒密（Claudius Ptolemaeus）**，寫下了里程碑式的著作——《占星四書》（Tetrabiblos，意為「四部書」）。
-            托勒密在這部著作中，首次將亞里斯多德的物理學宇宙觀引入占星學，試圖將占星術從巫術、迷信中剝離出來，將其重新定義為一門基於「天體輻射與物理性質對地球環境施加影響」的經驗自然科學。
+            镼踹?鈭?蝝嚗?瘣餃??鈭風撅勗之皜舐??之憭拇?摮詨振?摮詨振**?????純瑟???嚗laudius Ptolemaeus嚗?*嚗神銝???蝣???雿????詻?Tetrabiblos嚗??箝??冽????
+            ??撖???銝哨?擐活撠??憭噸??飛摰?閫撘??摮賂?閰血?撠???敺楞銵蕙靽∩葉??箔?嚗??園??啣?蝢拍銝??箸?予擃撒撠??拍??扯釭撠?憓?蔣?踴?蝬??芰蝘飛??
           </p>
           <div style={{ borderLeft: '3px solid var(--neon-cyan)', paddingLeft: '1rem', margin: '1.5rem 0', color: 'var(--text-muted)', fontStyle: 'italic', fontSize: '0.9rem' }}>
-            「天體以其本質對空氣施加影響，隨之作用於地球上的動植物，並最終形塑人類的身體氣質與命運特徵。」 —— 《占星四書》第一卷·第一章
+            ?予擃誑?嗆鞈芸?蝛箸除?賢?敶梢嚗銋??冽?啁?銝????抬?銝行?蝯耦憛犖憿?頨恍?瘞?釭??敺萸????????詻洵銝?溘瑞洵銝蝡?
           </div>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', textIndent: '2em' }}>
-            《占星四書》統整了行星守護、黃道宮位、相位關係等希臘化古典體系，為後世阿拉伯占星與中世紀歐洲古典占星的復興奠定了堅不可摧的理論基礎。
+            ?????詻絞?港?銵?摰風???悅雿雿?靽?撣???賊?蝟鳴??箏?銝?摩???葉銝?甇散?文???儔??摰????舀??隢蝷?
           </p>
         </section>
 
         {/* Section 2 */}
         <section id="sec-philosophy" className="glass-card" style={{ marginBottom: '2rem' }}>
           <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', marginBottom: '1.2rem', fontSize: '1.8rem' }}>
-            二、 古典四大元素與物理哲學基石
+            鈭??文?之????摮詨??
           </h2>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            托勒密古典占星的核心哲學，立足於古希臘物質觀中的「四種基本物理特質」：**熱（Heat）、濕（Moisture）、冷（Cold）、乾（Dryness）**。
-            天體的運動導致這四種力量在地球大氣中產生不同的混合，進而形成「四大元素（Four Elements）」：
+            ??撖?詨????詨??脣飛嚗?頞單?文??鞈芾?銝剔???蝔桀?祉?鞈芥?**?梧?Heat嚗?嚗oisture嚗嚗old嚗嗾嚗ryness嚗?*??
+            憭拚??????湧?蝔桀???啁?憭扳除銝剔????瘛瑕?嚗脰耦??憭批?蝝?Four Elements嚗?
           </p>
           <div className="astro-table-wrapper" style={{ margin: '1.5rem 0' }}>
             <table className="astro-table">
               <thead>
                 <tr>
-                  <th>元素</th>
-                  <th>特質組合</th>
-                  <th>代表星座</th>
-                  <th>心理調性</th>
+                  <th>??</th>
+                  <th>?寡釭蝯?</th>
+                  <th>隞?”?漣</th>
+                  <th>敹?隤踵?/th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ color: 'var(--neon-gold)', fontWeight: 'bold' }}>🔥 火象 (Fire)</td>
-                  <td>熱 + 乾 (Hot & Dry)</td>
-                  <td>白羊座、獅子座、射手座</td>
-                  <td>主動、外顯、侵略性、開創精神</td>
+                  <td style={{ color: 'var(--neon-gold)', fontWeight: 'bold' }}>? ?怨情 (Fire)</td>
+                  <td>??+ 銋?(Hot & Dry)</td>
+                  <td>?賜?摨扼?摮漣???漣</td>
+                  <td>銝餃???憿胯噩?交扼??萇移蟡?/td>
                 </tr>
                 <tr>
-                  <td style={{ color: 'var(--neon-green)', fontWeight: 'bold' }}>🌱 土象 (Earth)</td>
-                  <td>冷 + 乾 (Cold & Dry)</td>
-                  <td>金牛座、處女座、摩羯座</td>
-                  <td>務實、物質導向、穩健、結構化</td>
+                  <td style={{ color: 'var(--neon-green)', fontWeight: 'bold' }}>? ?情 (Earth)</td>
+                  <td>??+ 銋?(Cold & Dry)</td>
+                  <td>??摨扼?憟喳漣?蝢臬漣</td>
+                  <td>?祕?鞈芸??帘?乓?瑽?</td>
                 </tr>
                 <tr>
-                  <td style={{ color: 'var(--neon-cyan)', fontWeight: 'bold' }}>💨 風象 (Air)</td>
-                  <td>熱 + 濕 (Hot & Moist)</td>
-                  <td>雙子座、天秤座、水瓶座</td>
-                  <td>心智流動、溝通、社交、理性主義</td>
+                  <td style={{ color: 'var(--neon-cyan)', fontWeight: 'bold' }}>? 憸刻情 (Air)</td>
+                  <td>??+ 瞈?(Hot & Moist)</td>
+                  <td>??摨扼予蝘文漣?偌?嗅漣</td>
+                  <td>敹瘚????冗鈭扎??找蜓蝢?/td>
                 </tr>
                 <tr>
-                  <td style={{ color: 'var(--neon-purple)', fontWeight: 'bold' }}>💧 水象 (Water)</td>
-                  <td>冷 + 濕 (Cold & Moist)</td>
-                  <td>巨蟹座、天蠍座、雙魚座</td>
-                  <td>感性、同理心、深層意識、情感保護</td>
+                  <td style={{ color: 'var(--neon-purple)', fontWeight: 'bold' }}>? 瘞渲情 (Water)</td>
+                  <td>??+ 瞈?(Cold & Moist)</td>
+                  <td>撌刻摨扼予?漣??擳漣</td>
+                  <td>?扼????楛撅斗?霅???霅?/td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', textIndent: '2em' }}>
-            行星的本質亦由此定義：例如，**太陽**代表絕對的「熱與乾」，具有滋養生命與蒸發水分的力量；**月亮**則富含「冷與濕」，控制地球的潮汐與夜間露水。
-            占星學的解析本質上是通過星盤中行星、黃道與宮位所含物理特質的相生相剋、加成與抑制，來推算一個人的氣質（Temperament）平衡。
+            銵??鞈芯漲?望迨摰儔嚗?憒?**憭芷**隞?”蝯???嗾???瑟?皛????潭偌????嚗?*?漁**???怒?????批?啁??蔭瘙?憭??脫偌??
+            ??摮貊?閫???祈釭銝???銝剛?????摰桐???怎?鞈芰??貊??詨??????嚗??函?銝?犖?除鞈迎?Temperament嚗像銵～?
           </p>
         </section>
 
         {/* Section 3 */}
         <section id="sec-math" className="glass-card" style={{ marginBottom: '2rem' }}>
           <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', marginBottom: '1.2rem', fontSize: '1.8rem' }}>
-            三、 坐標天文學與 ASC / MC 球面三角學運算
+            銝???憭拇?摮貉? ASC / MC ?銝?摮賊?蝞?
           </h2>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            古典占星的精確度取決於天文坐標系的精確轉換。占星排盤主要在**黃道坐標系（Ecliptic Coordinate System）**中進行，
-            其基準面為地球繞太陽公轉的黃道面，經度自春分點（Aries 0°）起算。
+            ?文???移蝣箏漲?捱?澆予??璅頂?移蝣箄??????支蜓閬**暺???蝟鳴?Ecliptic Coordinate System嚗?*銝剝脰?嚗?
+            ?嗅皞?箏??憭芷?祈????嚗?摨西?亙?暺?Aries 0簞嚗絲蝞?
           </p>
           
           <h3 style={{ color: 'var(--text-primary)', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' }}>
-            1. 黃赤交角與歲差 (Obliquity & Precession)
+            1. 暺竣鈭方??革撌?(Obliquity & Precession)
           </h3>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            由於地球自轉軸的進動（Precession），天球赤道與黃道的交點（春分點）每年西移約 50.3 角秒。
-            西洋占星主要採用**回歸黃道（Tropical Zodiac）**，以春分點作為黃道第一度起點；這與印度占星採用的「恆星黃道（Sidereal Zodiac）」不同。
-            黃赤交角（$\varepsilon$）隨時間緩慢漂移，可通過 Laskar (1986) 演算法求得：
+            ?望?啁??芾?頠貊??脣?嚗recession嚗?憭拍?韏日?????鈭日?嚗??嚗?撟渲正蝘餌? 50.3 閫???
+            镼踵???銝餉??∠**?飛暺?嚗ropical Zodiac嚗?*嚗誑?亙?暺??粹??洵銝摨西絲暺????啣漲???∠??????Sidereal Zodiac嚗???
+            暺竣鈭方?嚗?\varepsilon$嚗??蝺拇瞍宏嚗?? Laskar (1986) 瞍?瘜?敺?
           </p>
           <div style={{ background: 'rgba(0,0,0,0.2)', padding: '1rem', borderRadius: '8px', fontFamily: 'monospace', fontSize: '0.9rem', color: 'var(--neon-cyan)', margin: '1rem 0' }}>
             T = (JD - 2451545.0) / 36525.0 <br />
-            ε = 23.4392911 - (46.8150 * T + 0.00059 * T^2 - 0.001813 * T^3) / 3600
+            庰 = 23.4392911 - (46.8150 * T + 0.00059 * T^2 - 0.001813 * T^3) / 3600
           </div>
 
           <h3 style={{ color: 'var(--text-primary)', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' }}>
-            2. 中天 (MC) 計算公式
+            2. 銝剖予 (MC) 閮??砍?
           </h3>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            中天（Midheaven, MC）是當地子午圈與黃道交匯在南方地平線之上的點。其黃道經度（λ_MC）取決於地方恆星時（LST）對應的赤經（RAMC）：
+            銝剖予嚗idheaven, MC嚗?嗅摮???暺?鈭文?典??孵撟喟?銋????暺?蝬漲嚗蓓MC嚗?瘙箸?唳????LST嚗???韏斤?嚗AMC嚗?
           </p>
           <div style={{ background: 'rgba(0,0,0,0.2)', padding: '1.2rem', borderRadius: '8px', fontFamily: 'monospace', fontSize: '0.95rem', color: 'var(--neon-cyan)', margin: '1rem 0', textAlign: 'center' }}>
-            tan(λ_MC) = tan(RAMC) / cos(ε) <br />
-            λ_MC = atan2(sin(RAMC), cos(RAMC) * cos(ε))
+            tan(弇_MC) = tan(RAMC) / cos(庰) <br />
+            弇_MC = atan2(sin(RAMC), cos(RAMC) * cos(庰))
           </div>
 
           <h3 style={{ color: 'var(--text-primary)', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' }}>
-            3. 上升點 (ASC) 計算公式
+            3. 銝?暺?(ASC) 閮??砍?
           </h3>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            上升點（Ascendant, ASC）是東方地平圈與黃道的交點。它受觀測者地理緯度（$\phi$）的強烈影響，計算公式為球面三角學之割線投影：
+            銝?暺?Ascendant, ASC嚗?望?啣像??暺??漱暺???皜祈?楝摨佗?$\phi$嚗?撘瑞?敶梢嚗?蝞撘?銝?摮訾??脩??蔣嚗?
           </p>
           <div style={{ background: 'rgba(0,0,0,0.2)', padding: '1.2rem', borderRadius: '8px', fontFamily: 'monospace', fontSize: '0.95rem', color: 'var(--neon-cyan)', margin: '1rem 0', textAlign: 'center' }}>
             y = cos(RAMC) <br />
-            x = -(sin(RAMC) * cos(ε) + tan(φ) * sin(ε)) <br />
-            λ_ASC = atan2(y, x)
+            x = -(sin(RAMC) * cos(庰) + tan(?) * sin(庰)) <br />
+            弇_ASC = atan2(y, x)
           </div>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', textIndent: '2em' }}>
-            其中，在編寫代碼時，必須使用 `Math.atan2(y, x)` 以便自動適應全圓四周（0° 至 360°）的象限判定，防範除以零或正切反三角函數產生的二義性錯誤。
+            ?嗡葉嚗蝺典神隞?Ⅳ??敹?雿輻 `Math.atan2(y, x)` 隞乩噶?芸??拇??典??嚗?簞 ??360簞嚗?鞊⊿??文?嚗蝭隞仿?迤??銝??賣?Ｙ???蝢拇折隤扎?
           </p>
         </section>
 
         {/* Section 4 */}
         <section id="sec-houses" className="glass-card">
           <h2 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', marginBottom: '1.2rem', fontSize: '1.8rem' }}>
-            四、 宮位分區幾何學 (Equal / Porphyry / Placidus)
+            ??摰桐???撟曆?摮?(Equal / Porphyry / Placidus)
           </h2>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            星盤的後天宮位（Houses）代表個人在世俗生活中的各個具體領域。宮位劃分法分為兩大類：
+            ???憭拙悅雿?Houses嚗誨銵典犖?其?靽?瘣颱葉???擃??悅雿?????拙之憿?
           </p>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            **1. 等宮制 (Equal House System)**：<br />
-            最古老的宮位劃分法之一。將上升點（ASC）所處的經度作為第一宮起點，此後每隔 30 度順序劃分為一個宮位。其幾何學意義在於保證每個生活宮位具有相同的黃道弧長，不易受極地極限緯度（Latitude extremes）的畸變干擾。
+            **1. 蝑悅??(Equal House System)**嚗?br />
+            ??方?摰桐???瘜?銝??銝?暺?ASC嚗???蝬漲雿蝚砌?摰株絲暺?甇文?瘥? 30 摨阡?摨??銝?悅雿撟曆?摮豢?蝢拙?潔?霅???瘣餃悅雿???暺?撘折嚗???璆萄璆菟?蝺臬漲嚗atitude extremes嚗??貉?撟脫??
           </p>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '1rem', textIndent: '2em' }}>
-            **2. 波菲里制 (Porphyry House System)**：<br />
-            由西元三世紀新柏拉圖主義哲學家波菲里（Porphyry）提出。其劃分邏輯是先求出 ASC 與 MC 的黃道經度差，將該象限（Quadrant）在黃道上進行三等分。
-            這使得 MC 恰好落於第十宮的宮頭，DSC 落於第七宮宮頭，IC 落於第四宮宮頭。
+            **2. 瘜Ｚ? (Porphyry House System)**嚗?br />
+            ?梯正??銝??唳???銝餌儔?脣飛摰嗆郭?脤?嚗orphyry嚗??箝???摩?臬?瘙 ASC ??MC ????摨血榆嚗?閰脰情??Quadrant嚗暺?銝脰?銝???
+            ?蝙敺?MC ?啣末?賣蝚砍?摰桃?摰桅嚗SC ?賣蝚砌?摰桀悅?哨?IC ?賣蝚砍?摰桀悅?准?
           </p>
           <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)', textIndent: '2em' }}>
-            **3. 普拉西度制 (Placidus House System)**：<br />
-            現代占星最主流的四分儀宮位制。它基於「時間的幾何劃分」，將天體從升起（地平圈）到抵達中天（子午圈）的半弧運動時間（Diurnal Semi-Arc）進行三等分。
-            此系統能細緻反映行星在不同時間維度上的運動，但在極地高緯度地區（例如挪威、阿拉斯加）會因為太陽永不升起或永不落下而失效。
+            **3. ?格?镼踹漲??(Placidus House System)**嚗?br />
+            ?曆誨???銝餅?????摰桐??嗚??箸????撟曆?????撠予擃??絲嚗撟喳?嚗?菟?銝剖予嚗???嚗??憫????嚗iurnal Semi-Arc嚗脰?銝???
+            甇斤頂蝯梯蝝啁溶??銵??其????雁摨虫?????雿璆萄擃楝摨血?嚗?憒憡??????箏云?賣偶銝?韏瑟?瘞訾??賭??仃??
           </p>
         </section>
       </div>

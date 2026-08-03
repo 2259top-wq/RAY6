@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React, { useState, useEffect } from 'react';
 import ChartWheel from './ChartWheel';
 import { calculateNatalChart, calculateSynastryAspects, MAJOR_CITIES } from '../utils/astrology';
@@ -5,7 +14,7 @@ import { calculateCompatibility, getAspectInterpretation, generateSynastryOracle
 
 export default function SynastryView({ onSaveHistory, loadedItem }) {
   const [formData, setFormData] = useState({
-    nameA: '探索者甲',
+    nameA: '?Ｙ揣?',
     dateA: '2000-01-01',
     timeA: '12:00',
     cityIndexA: '0',
@@ -14,7 +23,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
     lonA: '121.565',
     timezoneA: '8',
 
-    nameB: '探索者乙',
+    nameB: '?Ｙ揣??',
     dateB: '2002-05-15',
     timeB: '18:30',
     cityIndexB: '5', // Tokyo
@@ -120,12 +129,12 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
     const tzB = parseFloat(formData.timezoneB);
 
     if (isNaN(latA) || isNaN(lonA) || isNaN(tzA) || isNaN(latB) || isNaN(lonB) || isNaN(tzB)) {
-      alert('請檢查輸入的數值是否正確');
+      alert('隢炎?亥撓?亦??詨潭?行迤蝣?);
       return;
     }
 
-    const cityA = formData.isManualA ? '自訂坐標' : MAJOR_CITIES[Number(formData.cityIndexA)].name;
-    const cityB = formData.isManualB ? '自訂坐標' : MAJOR_CITIES[Number(formData.cityIndexB)].name;
+    const cityA = formData.isManualA ? '?芾???' : MAJOR_CITIES[Number(formData.cityIndexA)].name;
+    const cityB = formData.isManualB ? '?芾???' : MAJOR_CITIES[Number(formData.cityIndexB)].name;
 
     const data = {
       type: 'synastry',
@@ -160,8 +169,8 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
     if (!displayItem) {
       return (
         <div className="details-glow-box" style={{ borderLeftColor: 'rgba(255, 255, 255, 0.15)' }}>
-          <h4>✧ 雙人合盤互動詳解</h4>
-          <p>在左側雙重星盤（內圈為 {formData.nameA}，外圈為 {formData.nameB}）中點擊相位線，或在下方表格中選取特定配置，此處將展示其深刻的親密關係能量與宿命解析。</p>
+          <h4>???犖?鈭?閰唾圾</h4>
+          <p>?典椰?湧????歹??批???{formData.nameA}嚗?? {formData.nameB}嚗葉暺??訾?蝺??銝銵冽銝剝?摰?蝵殷?甇方?撠?蝷箏瘛勗?扛撖?靽??摰踹閫????/p>
         </div>
       );
     }
@@ -173,11 +182,11 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
         <div className="details-glow-box" style={{ borderLeftColor: asp.color }}>
           <h4>
             <span style={{ color: asp.color }}>{asp.aspectSymbol}</span>
-            {formData.nameA} 的 {asp.p1Name} 與 {formData.nameB} 的 {asp.p2Name} 呈 {asp.aspectName} ({asp.exactAngle.toFixed(1)}°)
+            {formData.nameA} ??{asp.p1Name} ??{formData.nameB} ??{asp.p2Name} ??{asp.aspectName} ({asp.exactAngle.toFixed(1)}簞)
           </h4>
           <p>{text}</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            這項合盤相位揭示了雙方靈魂在日常互動中的化學反應。和諧相位（三分相、六分相）代表自然契合的天賦，而挑戰相位（四分相、對分相）則指出雙方需要攜手修行、學習和理解的生命課題。
+            ????訾??剔內鈭??寥?擳?亙虜鈭?銝剔??飛????隢抒雿?銝??詻?嚗誨銵刻?嗅???憭抵釵嚗??啁雿????詻??嚗????閬??耨銵飛蝧??圾???質玨憿?
           </p>
         </div>
       );
@@ -191,19 +200,19 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
 
       return (
         <div className="details-glow-box" style={{ borderLeftColor: pA.color }}>
-          <h4>双方 {name} 落點比較</h4>
+          <h4>? {name} ?賡?瘥?</h4>
           <p style={{ marginBottom: '0.5rem' }}>
-            <strong>{formData.nameA} 的 {name}：</strong>落於 {pA.zodiac.name} 第 {pA.house} 宮。
+            <strong>{formData.nameA} ??{name}嚗?/strong>?賣 {pA.zodiac.name} 蝚?{pA.house} 摰柴?
           </p>
           <p style={{ marginBottom: '0.5rem' }}>
-            <strong>{formData.nameB} 的 {name}：</strong>落於 {pB.zodiac.name} 第 {pB.house} 宮。
+            <strong>{formData.nameB} ??{name}嚗?/strong>?賣 {pB.zodiac.name} 蝚?{pB.house} 摰柴?
           </p>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', borderTop: '1px solid var(--border-glass)', paddingTop: '0.5rem' }}>
-            {name === 'Sun' && '太陽落點比較：反映雙方核心意志與人生追求的契合度。若星座元素相合（如火象與風象），代表人生方向彼此支持；若元素冲突，則可能在重大決策上需要協調。'}
-            {name === 'Moon' && '月亮落點比較：揭示雙方情感安全感與親密習慣的默契度。月亮元素和諧能確保雙方在生活日常中相處舒適，反之則需要多溝通情感底線。'}
-            {name === 'Mercury' && '水星落點比較：反映雙方的溝通模式與思想碰撞。水星相位好代表能無話不說，否則容易出現思想雞同鴨講的狀況。'}
-            {name === 'Venus' && '金星落點比較：體現戀愛喜好、審美與價值觀。金星的強烈連結能帶來深厚的愛意與浪漫吸引力。'}
-            {name === 'Mars' && '火星落點比較：揭示雙方的激情、行動力分配與潛在的脾氣衝突。'}
+            {name === 'Sun' && '憭芷?賡?瘥?嚗????寞敹?敹?鈭箇?餈賣????漲??漣???詨?嚗??怨情?◢鞊∴?嚗誨銵其犖??蝦甇斗???亙?蝝蝒???賢?之瘙箇?銝?閬?隤踴?}
+            {name === 'Moon' && '?漁?賡?瘥?嚗蝷粹??寞????冽??扛撖????暺?摨艾?鈭桀?蝝?隢扯蝣箔???函?瘣餅撣訾葉?貉??嚗?銋??閬?皞???蝺?}
+            {name === 'Mercury' && '瘞湔??賡?瘥?嚗????寧?皞芋撘??蝣唳??偌?雿末隞?”?賜閰曹?隤迎??血?摰寞??箇???暾刻???瘜?}
+            {name === 'Venus' && '???賡?瘥?嚗??暹???憟賬祟蝢??孵潸?????撘瑞?????賢葆靘楛?????答瞍怠撘???}
+            {name === 'Mars' && '?急??賡?瘥?嚗蝷粹??寧?瞈?????????函??暹除銵???}
           </p>
         </div>
       );
@@ -219,10 +228,10 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
           {/* Person A Inputs */}
           <div>
             <h3 style={{ borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', marginBottom: '1rem', color: 'var(--neon-cyan)' }}>
-              第一人配置 (內圈)
+              蝚砌?鈭粹?蝵?(?批?)
             </h3>
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label>姓名</label>
+              <label>憪?</label>
               <input
                 type="text"
                 name="nameA"
@@ -234,7 +243,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
             </div>
             <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr', marginBottom: '1rem' }}>
               <div className="form-group">
-                <label>出生日期</label>
+                <label>?箇??交?</label>
                 <input
                   type="date"
                   name="dateA"
@@ -245,7 +254,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>出生時間</label>
+                <label>?箇???</label>
                 <input
                   type="time"
                   name="timeA"
@@ -265,7 +274,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                   checked={formData.isManualA}
                   onChange={handleChange}
                 />
-                手動輸入坐標
+                ??頛詨??
               </label>
               {!formData.isManualA ? (
                 <select
@@ -287,7 +296,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="latA"
                     value={formData.latA}
                     onChange={handleChange}
-                    placeholder="緯度"
+                    placeholder="蝺臬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -296,7 +305,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="lonA"
                     value={formData.lonA}
                     onChange={handleChange}
-                    placeholder="經度"
+                    placeholder="蝬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -305,7 +314,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="timezoneA"
                     value={formData.timezoneA}
                     onChange={handleChange}
-                    placeholder="時差"
+                    placeholder="?榆"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -317,10 +326,10 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
           {/* Person B Inputs */}
           <div>
             <h3 style={{ borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', marginBottom: '1rem', color: 'var(--neon-gold)' }}>
-              第二人配置 (外圈)
+              蝚砌?鈭粹?蝵?(憭?)
             </h3>
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label>姓名</label>
+              <label>憪?</label>
               <input
                 type="text"
                 name="nameB"
@@ -332,7 +341,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
             </div>
             <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr', marginBottom: '1rem' }}>
               <div className="form-group">
-                <label>出生日期</label>
+                <label>?箇??交?</label>
                 <input
                   type="date"
                   name="dateB"
@@ -343,7 +352,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>出生時間</label>
+                <label>?箇???</label>
                 <input
                   type="time"
                   name="timeB"
@@ -363,7 +372,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                   checked={formData.isManualB}
                   onChange={handleChange}
                 />
-                手動輸入坐標
+                ??頛詨??
               </label>
               {!formData.isManualB ? (
                 <select
@@ -385,7 +394,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="latB"
                     value={formData.latB}
                     onChange={handleChange}
-                    placeholder="緯度"
+                    placeholder="蝺臬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -394,7 +403,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="lonB"
                     value={formData.lonB}
                     onChange={handleChange}
-                    placeholder="經度"
+                    placeholder="蝬漲"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -403,7 +412,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                     name="timezoneB"
                     value={formData.timezoneB}
                     onChange={handleChange}
-                    placeholder="時差"
+                    placeholder="?榆"
                     className="cosmic-input"
                     style={{ flex: 1 }}
                   />
@@ -415,18 +424,18 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-glass)', paddingTop: '1.2rem', marginTop: '1rem' }}>
           <div className="form-group" style={{ width: '200px' }}>
-            <label>宮位制選擇</label>
+            <label>摰桐??園??/label>
             <select
               name="houseSystem"
               value={formData.houseSystem}
               onChange={handleChange}
               className="cosmic-select"
             >
-              <option value="Porphyry">波菲里制 (Porphyry)</option>
-              <option value="Equal">等宮制 (Equal)</option>
+              <option value="Porphyry">瘜Ｚ? (Porphyry)</option>
+              <option value="Equal">蝑悅??(Equal)</option>
             </select>
           </div>
-          <button type="submit" className="cosmic-btn">繪製雙人合盤</button>
+          <button type="submit" className="cosmic-btn">蝜芾ˊ?犖?</button>
         </div>
       </form>
 
@@ -450,20 +459,20 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
               <div className="compatibility-header">
                 <div className="score-badge">
                   <span className="score-num">{compReport.score}</span>
-                  <span className="score-lbl">契合分數</span>
+                  <span className="score-lbl">憟??</span>
                 </div>
                 <div className="score-info">
-                  <h3>關係契合評級：{compReport.grade}</h3>
+                  <h3>??憟?閰?嚗compReport.grade}</h3>
                   <p>
-                    雙方星盤產生了 {compReport.harmonyCount} 個和諧連結（合相、三分相、六分相），
-                    與 {compReport.challengeCount} 個磨合點（四分相、對分相）。
+                    ???Ｙ?鈭?{compReport.harmonyCount} ??隢折??嚗??詻????嚗?
+                    ??{compReport.challengeCount} ?ㄗ??嚗?????嚗?
                   </p>
                 </div>
               </div>
             )}
 
             <div className="glass-card">
-              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.8rem' }}>雙人合盤深度解析</h3>
+              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.8rem' }}>?犖?瘛勗漲閫??</h3>
               {renderDetailsPanel()}
             </div>
 
@@ -473,13 +482,13 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                   className={`report-tab-btn ${activeTab === 'aspects' ? 'active' : ''}`}
                   onClick={() => setActiveTab('aspects')}
                 >
-                  合盤相位 ({synastryAspects.length})
+                  ??訾? ({synastryAspects.length})
                 </button>
                 <button
                   className={`report-tab-btn ${activeTab === 'placements' ? 'active' : ''}`}
                   onClick={() => setActiveTab('placements')}
                 >
-                  雙方星曜落點
+                  ????賡?
                 </button>
               </div>
 
@@ -487,7 +496,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                 <div className="aspects-list">
                   {synastryAspects.length === 0 ? (
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center', padding: '1rem' }}>
-                      未檢測到雙方星體間的顯著主要相位。
+                      ?芣炎皜砍?????憿航?銝餉??訾???
                     </p>
                   ) : (
                     synastryAspects.map((asp, idx) => (
@@ -499,12 +508,12 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                       >
                         <div className="aspect-title">
                           <span className="names">
-                            <span style={{ color: chartA.planets[asp.p1].color }}>{formData.nameA} 的 {asp.p1Symbol} {asp.p1Name}</span>
+                            <span style={{ color: chartA.planets[asp.p1].color }}>{formData.nameA} ??{asp.p1Symbol} {asp.p1Name}</span>
                             <span style={{ color: asp.color }}>{asp.aspectSymbol} {asp.aspectName}</span>
-                            <span style={{ color: chartB.planets[asp.p2].color }}>{formData.nameB} 的 {asp.p2Symbol} {asp.p2Name}</span>
+                            <span style={{ color: chartB.planets[asp.p2].color }}>{formData.nameB} ??{asp.p2Symbol} {asp.p2Name}</span>
                           </span>
                           <span className="aspect-badge" style={{ backgroundColor: `${asp.color}15`, color: asp.color, border: `1px solid ${asp.color}33` }}>
-                            {asp.exactAngle.toFixed(1)}°
+                            {asp.exactAngle.toFixed(1)}簞
                           </span>
                         </div>
                         <p className="aspect-desc">{asp.description}</p>
@@ -519,9 +528,9 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                   <table className="astro-table">
                     <thead>
                       <tr>
-                        <th>守護星</th>
-                        <th>{formData.nameA} 的位置 (內圈)</th>
-                        <th>{formData.nameB} 的位置 (外圈)</th>
+                        <th>摰風??/th>
+                        <th>{formData.nameA} ??蝵?(?批?)</th>
+                        <th>{formData.nameB} ??蝵?(憭?)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -537,8 +546,8 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
                             <td style={{ color: pA.color, fontWeight: 'bold' }}>
                               {pA.symbol} {pA.name}
                             </td>
-                            <td>{pA.zodiac.name} (第 {pA.house} 宮)</td>
-                            <td>{pB.zodiac.name} (第 {pB.house} 宮)</td>
+                            <td>{pA.zodiac.name} (蝚?{pA.house} 摰?</td>
+                            <td>{pB.zodiac.name} (蝚?{pB.house} 摰?</td>
                           </tr>
                         );
                       })}
@@ -551,20 +560,20 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
         </div>
       )}
 
-      {/* 雙人星軌能量共振報告 (算出來的動態總結 - 約1000字) */}
+      {/* ?犖???賡??望?勗? (蝞靘???蝮賜? - 蝝?000摮? */}
       {chartA && chartB && compReport && (() => {
         const report = generateSynastryOracle(compReport.score, synastryAspects);
         if (!report) return null;
         return (
           <div className="glass-card" style={{ marginTop: '2.5rem', border: '1px solid rgba(0, 240, 255, 0.2)', background: 'linear-gradient(135deg, rgba(15, 10, 30, 0.7) 0%, rgba(10, 20, 35, 0.7) 100%)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.8rem', marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>✦</span>
+              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>??/span>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', margin: 0, fontSize: '1.25rem', letterSpacing: '0.05em' }}>
                   {report.title}
                 </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
-                  根據雙方個人行星交互相位精密演算之親密關係整合報告
+                  ?寞???犖銵?鈭支??訾?蝎曉?瞍?銋扛撖?靽???
                 </p>
               </div>
             </div>
@@ -573,7 +582,7 @@ export default function SynastryView({ onSaveHistory, loadedItem }) {
               {report.sections.map((sec, idx) => (
                 <div key={idx} style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '1.2rem', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
                   <h4 style={{ color: 'var(--neon-cyan)', marginBottom: '0.6rem', fontSize: '0.95rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.7rem' }}>◆</span> {sec.header}
+                    <span style={{ fontSize: '0.7rem' }}>??/span> {sec.header}
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                     {sec.content.split('\n').filter(p => p.trim()).map((pText, pIdx) => (

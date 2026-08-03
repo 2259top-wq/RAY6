@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React, { useState, useEffect } from 'react';
 import HomeView from './components/HomeView';
 import NatalView from './components/NatalView';
@@ -51,7 +60,7 @@ export default function App() {
       <header className="cosmic-header">
         <div className="logo-section" style={{ cursor: 'pointer' }} onClick={() => handleNavigate('home')}>
           <h1>
-            星軌之鏡 <span>✦ Astrolabe</span>
+            ??銋 <span>??Astrolabe</span>
           </h1>
         </div>
         <nav className="cosmic-nav">
@@ -59,31 +68,31 @@ export default function App() {
             className={`nav-btn ${view === 'home' ? 'active' : ''}`}
             onClick={() => handleNavigate('home')}
           >
-            首頁
+            擐?
           </button>
           <button 
             className={`nav-btn ${view === 'natal' ? 'active' : ''}`}
             onClick={() => handleNavigate('natal')}
           >
-            本命盤解析
+            ?砍?方圾??
           </button>
           <button 
             className={`nav-btn ${view === 'synastry' ? 'active' : ''}`}
             onClick={() => handleNavigate('synastry')}
           >
-            雙人合盤
+            ?犖?
           </button>
           <button 
             className={`nav-btn ${view === 'transit' ? 'active' : ''}`}
             onClick={() => handleNavigate('transit')}
           >
-            行運預測
+            銵??葫
           </button>
           <button 
             className={`nav-btn ${view === 'tutorial' ? 'active' : ''}`}
             onClick={() => handleNavigate('tutorial')}
           >
-            古典學術
+            ?文摮貉?
           </button>
         </nav>
       </header>
@@ -123,11 +132,11 @@ export default function App() {
       {/* Cosmic Footer */}
       <footer className="cosmic-footer">
         <p style={{ marginBottom: '0.4rem' }}>
-          星軌之鏡 ✦ 古典占星計算儀 © 2026 (v1.1.0)
+          ??銋 ???文??閮?? 穢 2026 (v1.1.0)
         </p>
         <p style={{ fontSize: '0.75rem', opacity: '0.7' }}>
-          理論源於西元二世紀克勞狄烏斯·托勒密（Claudius Ptolemaeus）所著之《占星四書》（Tetrabiblos）。
-          本系統採用 100% 無版權爭議的原創文本及自主研發的高精度球面天文學算法構建。
+          ??皞镼踹?鈭?蝝?????純瑟???嚗laudius Ptolemaeus嚗????????詻?Tetrabiblos嚗?
+          ?祉頂蝯望??100% ?∠?甈霅啁????銝餌??潛?擃移摨衣??Ｗ予?飛蝞?瑽遣??
         </p>
       </footer>
     </div>

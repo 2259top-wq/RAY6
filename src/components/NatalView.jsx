@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026 2259top-wq
+ * All Rights Reserved.
+ *
+ * This software is the confidential and proprietary information of 2259top-wq.
+ * You shall not disclose such Confidential Information and shall use it only in
+ * accordance with the terms of the license agreement you entered into with 2259top-wq.
+ */
+
 import React, { useState, useEffect } from 'react';
 import ChartWheel from './ChartWheel';
 import { calculateNatalChart, MAJOR_CITIES } from '../utils/astrology';
@@ -5,7 +14,7 @@ import { PLANETS_IN_SIGNS, PLANETS_IN_HOUSES, getAspectInterpretation, generateN
 
 export default function NatalView({ onSaveHistory, loadedItem }) {
   const [formData, setFormData] = useState({
-    name: '古典占星探索者',
+    name: '?文???Ｙ揣??,
     date: '2000-01-01',
     time: '12:00',
     cityIndex: '0',
@@ -79,7 +88,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
     const tzNum = parseFloat(formData.timezone);
 
     if (isNaN(latNum) || isNaN(lonNum) || isNaN(tzNum)) {
-      alert('請輸入有效的數值');
+      alert('隢撓?交????詨?);
       return;
     }
 
@@ -95,7 +104,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
     setSelectedItem(null);
 
     // Save to history
-    const cityName = formData.isManual ? '自訂坐標' : MAJOR_CITIES[Number(formData.cityIndex)].name;
+    const cityName = formData.isManual ? '?芾???' : MAJOR_CITIES[Number(formData.cityIndex)].name;
     onSaveHistory({
       type: 'natal',
       name: formData.name,
@@ -117,8 +126,8 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
     if (!displayItem) {
       return (
         <div className="details-glow-box" style={{ borderLeftColor: 'rgba(255, 255, 255, 0.15)' }}>
-          <h4>✧ 星座與宮位詳解</h4>
-          <p>在左側星盤中懸停鼠標或在下方表格中點擊任意「行星」或「相位」，此處將展示其深刻的古典占星解讀與生命啟示。</p>
+          <h4>???漣?悅雿底閫?/h4>
+          <p>?典椰?湔??支葉?詨?曌??銝銵冽銝剝??遙?????雿?甇方?撠?蝷箏瘛勗??詨??圾霈???賢?蝷箝?/p>
         </div>
       );
     }
@@ -129,17 +138,17 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
       const zName = displayItem.data.zodiac.name;
       const hNum = displayItem.data.house;
 
-      const signText = PLANETS_IN_SIGNS[pKey]?.[displayItem.data.zodiac.english] || '解讀編寫中...';
-      const houseText = PLANETS_IN_HOUSES[pKey]?.[hNum] || '解讀編寫中...';
+      const signText = PLANETS_IN_SIGNS[pKey]?.[displayItem.data.zodiac.english] || '閫??蝺典神銝?..';
+      const houseText = PLANETS_IN_HOUSES[pKey]?.[hNum] || '閫??蝺典神銝?..';
 
       return (
         <div className="details-glow-box" style={{ borderLeftColor: displayItem.data.color }}>
           <h4>
             <span style={{ color: displayItem.data.color }}>{displayItem.data.symbol}</span>
-            {pName} 落入 {zName} & 第 {hNum} 宮
+            {pName} ?賢 {zName} & 蝚?{hNum} 摰?
           </h4>
-          <p style={{ marginBottom: '0.75rem' }}><strong>星曜座落：</strong>{signText}</p>
-          <p><strong>宮位配置：</strong>{houseText}</p>
+          <p style={{ marginBottom: '0.75rem' }}><strong>??摨扯嚗?/strong>{signText}</p>
+          <p><strong>摰桐??蔭嚗?/strong>{houseText}</p>
         </div>
       );
     }
@@ -151,11 +160,11 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
         <div className="details-glow-box" style={{ borderLeftColor: asp.color }}>
           <h4>
             <span style={{ color: asp.color }}>{asp.aspectSymbol}</span>
-            {asp.p1Name} 與 {asp.p2Name} 呈 {asp.aspectName} ({asp.exactAngle.toFixed(1)}°)
+            {asp.p1Name} ??{asp.p2Name} ??{asp.aspectName} ({asp.exactAngle.toFixed(1)}簞)
           </h4>
           <p>{text}</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            <strong>相位特質：</strong>{asp.description} (誤差容許度：{asp.diff.toFixed(1)}°)
+            <strong>?訾??寡釭嚗?/strong>{asp.description} (隤文榆摰寡迂摨佗?{asp.diff.toFixed(1)}簞)
           </p>
         </div>
       );
@@ -169,7 +178,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
       <form onSubmit={handleCalculate} className="glass-card" style={{ marginBottom: '2rem' }}>
         <div className="form-grid">
           <div className="form-group">
-            <label>探索者姓名</label>
+            <label>?Ｙ揣????/label>
             <input
               type="text"
               name="name"
@@ -180,7 +189,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
             />
           </div>
           <div className="form-group">
-            <label>出生日期</label>
+            <label>?箇??交?</label>
             <input
               type="date"
               name="date"
@@ -191,7 +200,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
             />
           </div>
           <div className="form-group">
-            <label>出生時間</label>
+            <label>?箇???</label>
             <input
               type="time"
               name="time"
@@ -202,15 +211,15 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
             />
           </div>
           <div className="form-group">
-            <label>後天宮位制</label>
+            <label>敺予摰桐???/label>
             <select
               name="houseSystem"
               value={formData.houseSystem}
               onChange={handleChange}
               className="cosmic-select"
             >
-              <option value="Porphyry">波菲里制 (Porphyry)</option>
-              <option value="Equal">等宮制 (Equal)</option>
+              <option value="Porphyry">瘜Ｚ? (Porphyry)</option>
+              <option value="Equal">蝑悅??(Equal)</option>
             </select>
           </div>
         </div>
@@ -218,7 +227,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
         <div className="form-grid" style={{ gridTemplateColumns: formData.isManual ? '1fr 1fr 1fr 1fr' : '2fr 1fr' }}>
           {!formData.isManual ? (
             <div className="form-group">
-              <label>出生城市</label>
+              <label>?箇???</label>
               <select
                 name="cityIndex"
                 value={formData.cityIndex}
@@ -235,7 +244,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
           ) : (
             <>
               <div className="form-group">
-                <label>緯度 (北緯為正，如 25.03)</label>
+                <label>蝺臬漲 (?楝?箸迤嚗? 25.03)</label>
                 <input
                   type="text"
                   name="lat"
@@ -245,7 +254,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>經度 (東經為正，如 121.56)</label>
+                <label>蝬漲 (?梁??箸迤嚗? 121.56)</label>
                 <input
                   type="text"
                   name="lon"
@@ -255,7 +264,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                 />
               </div>
               <div className="form-group">
-                <label>時區時差 (GMT offset, 如 8)</label>
+                <label>???榆 (GMT offset, 憒?8)</label>
                 <input
                   type="text"
                   name="timezone"
@@ -275,13 +284,13 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                 checked={formData.isManual}
                 onChange={handleChange}
               />
-              手動輸入精確坐標
+              ??頛詨蝎曄Ⅱ??
             </label>
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <button type="submit" className="cosmic-btn">繪製本命星盤</button>
+          <button type="submit" className="cosmic-btn">蝜芾ˊ?砍?</button>
         </div>
       </form>
 
@@ -297,10 +306,10 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
 
           <div className="chart-report-container">
             <div className="glass-card">
-              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem' }}>☉ 宇宙報告：{formData.name}</h3>
+              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem' }}>??摰??勗?嚗formData.name}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1.2rem' }}>
-                出生時間：{chart.birthDateLocal} (UTC{chart.timezone >= 0 ? `+${chart.timezone}` : chart.timezone}) | 
-                宮位制：{chart.houseSystem === 'Equal' ? '等宮制' : '波菲里制'}
+                ?箇???嚗chart.birthDateLocal} (UTC{chart.timezone >= 0 ? `+${chart.timezone}` : chart.timezone}) | 
+                摰桐??塚?{chart.houseSystem === 'Equal' ? '蝑悅?? : '瘜Ｚ?'}
               </p>
               
               {renderDetailsPanel()}
@@ -312,19 +321,19 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                   className={`report-tab-btn ${activeTab === 'planets' ? 'active' : ''}`}
                   onClick={() => setActiveTab('planets')}
                 >
-                  星體落點
+                  ???賡?
                 </button>
                 <button
                   className={`report-tab-btn ${activeTab === 'houses' ? 'active' : ''}`}
                   onClick={() => setActiveTab('houses')}
                 >
-                  後天宮位
+                  敺予摰桐?
                 </button>
                 <button
                   className={`report-tab-btn ${activeTab === 'aspects' ? 'active' : ''}`}
                   onClick={() => setActiveTab('aspects')}
                 >
-                  相位矩陣
+                  ?訾??拚
                 </button>
               </div>
 
@@ -333,10 +342,10 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                   <table className="astro-table">
                     <thead>
                       <tr>
-                        <th>星體</th>
-                        <th>黃道星座</th>
-                        <th>落入宮位</th>
-                        <th>狀態</th>
+                        <th>??</th>
+                        <th>暺??漣</th>
+                        <th>?賢摰桐?</th>
+                        <th>???/th>
                       </tr>
                     </thead>
                     <tbody>
@@ -350,9 +359,9 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                             {p.symbol} {p.name}
                           </td>
                           <td>{p.zodiac.formatted}</td>
-                          <td>第 {p.house} 宮</td>
+                          <td>蝚?{p.house} 摰?/td>
                           <td style={{ color: p.isRetrograde ? '#ff3333' : '#00e5a3' }}>
-                            {p.isRetrograde ? '逆行 ℞' : '順行'}
+                            {p.isRetrograde ? '?? ?? : '??'}
                           </td>
                         </tr>
                       ))}
@@ -366,15 +375,15 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                   <table className="astro-table">
                     <thead>
                       <tr>
-                        <th>宮位</th>
-                        <th>宮頭位置</th>
-                        <th>黃道度數</th>
+                        <th>摰桐?</th>
+                        <th>摰桅雿蔭</th>
+                        <th>暺?摨行</th>
                       </tr>
                     </thead>
                     <tbody>
                       {chart.houses.map(h => (
                         <tr key={h.number}>
-                          <td style={{ fontWeight: 'bold' }}>第 {h.number} 宮</td>
+                          <td style={{ fontWeight: 'bold' }}>蝚?{h.number} 摰?/td>
                           <td style={{ color: h.zodiac.color }}>{h.zodiac.name}</td>
                           <td>{h.zodiac.formatted}</td>
                         </tr>
@@ -388,7 +397,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                 <div className="aspects-list">
                   {chart.aspects.length === 0 ? (
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center', padding: '1rem' }}>
-                      未檢測到容許度範圍內的主要相位。
+                      ?芣炎皜砍摰寡迂摨衣???蜓閬雿?
                     </p>
                   ) : (
                     chart.aspects.map((asp, idx) => (
@@ -405,7 +414,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
                             <span style={{ color: chart.planets[asp.p2].color }}>{asp.p2Symbol} {asp.p2Name}</span>
                           </span>
                           <span className="aspect-badge" style={{ backgroundColor: `${asp.color}15`, color: asp.color, border: `1px solid ${asp.color}33` }}>
-                            {asp.exactAngle.toFixed(1)}° (軌道差 {asp.diff.toFixed(1)}°)
+                            {asp.exactAngle.toFixed(1)}簞 (頠?撌?{asp.diff.toFixed(1)}簞)
                           </span>
                         </div>
                         <p className="aspect-desc">{asp.description}</p>
@@ -419,20 +428,20 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
         </div>
       )}
 
-      {/* 個人星體能量整合報告 (算出來的動態總結 - 約1000字) */}
+      {/* ?犖???賡??游??勗? (蝞靘???蝮賜? - 蝝?000摮? */}
       {chart && (() => {
         const report = generateNatalOracle(chart);
         if (!report) return null;
         return (
           <div className="glass-card" style={{ marginTop: '2.5rem', border: '1px solid rgba(0, 240, 255, 0.2)', background: 'linear-gradient(135deg, rgba(15, 10, 30, 0.7) 0%, rgba(10, 20, 35, 0.7) 100%)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.8rem', marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>✦</span>
+              <span style={{ fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>??/span>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--neon-gold)', margin: 0, fontSize: '1.25rem', letterSpacing: '0.05em' }}>
                   {report.title}
                 </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
-                  根據您本命盤天體元素分佈與日月升黃金三角精密演算之個人整合報告
+                  ?寞??冽?賜憭拚????????暺?銝?蝎曉?瞍?銋犖?游??勗?
                 </p>
               </div>
             </div>
@@ -441,7 +450,7 @@ export default function NatalView({ onSaveHistory, loadedItem }) {
               {report.sections.map((sec, idx) => (
                 <div key={idx} style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '1.2rem', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
                   <h4 style={{ color: 'var(--neon-cyan)', marginBottom: '0.6rem', fontSize: '0.95rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.7rem' }}>◆</span> {sec.header}
+                    <span style={{ fontSize: '0.7rem' }}>??/span> {sec.header}
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                     {sec.content.split('\n').filter(p => p.trim()).map((pText, pIdx) => (
