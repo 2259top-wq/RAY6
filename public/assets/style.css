@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse;margin:24px 0}th,td{padding:11px;borde
 #wheel{display:block;margin:30px auto;max-width:min(92vw,560px);width:100%;height:auto}
 .note{background:rgba(212,175,95,.09);border:1px solid var(--line);border-radius:14px;padding:18px 22px;color:#e6ddc6}
 footer{border-top:1px solid var(--line);padding:44px 6vw;text-align:center;color:var(--mut);background:var(--bg2)}
-.reveal{opacity:0;transform:translateY(36px)}
+.reveal{opacity:1;transform:none}
 @media(max-width:640px){.band{background-attachment:scroll}nav .links{gap:12px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.reveal{opacity:1;transform:none}}
 .sec-title{text-align:center;margin:56px 0 8px;font-size:clamp(1.5rem,3.5vw,2.1rem)}
@@ -52,3 +52,6 @@ footer{border-top:1px solid var(--line);padding:44px 6vw;text-align:center;color
 .read-row p{margin:0 0 8px;color:#e8e2d2}
 .read-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 @media(max-width:640px){.read-grid{grid-template-columns:1fr}}
+
+/* bugfix 20261229: result/content cards always fully visible, animation must not dim */
+#out .card,.big3 .card,.reveal{opacity:1!important}
