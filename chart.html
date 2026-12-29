@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本命盤排盤｜太陽・上升・月亮｜星軌之鏡</title><meta name="description" content="輸入出生日期時間地點，天文引擎即時計算本命盤輪圖與太陽上升月亮星座。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css"></head><body>
+<nav><a class="logo" href="./">星軌<b>之鏡</b></a><div class="links"><a href="./chart.html">本命盤</a><a href="./zodiac.html">12星座</a><a href="./synastry.html">合盤</a><a href="./transit.html">行運</a><a href="./learn.html">占星教室</a></div></nav>
+<section style="padding-top:130px"><h2>排你的本命盤</h2><p class="sub">出生時間越準，上升星座越可靠。不知道時間就先填中午12:00，太陽與多數行星仍可參考，上升請勿當真。</p>
+<form class="calc" id="f"><label>出生日期</label><input type="date" id="date" required>
+<label>出生時間（24小時制）</label><input type="time" id="time" value="12:00">
+<label>出生地點</label><select id="city"></select>
+<button type="submit">生成星盤</button></form>
+<div id="out"></div>
+<div class="note" style="margin-top:36px">計算方式：astronomy-engine 天文引擎計算地心黃經，上升/天頂由恆星時與出生地經緯度推算。解讀僅供娛樂參考。</div></section>
+<footer>星軌之鏡・本命盤｜解讀僅供娛樂參考</footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="./assets/app.js"></script>
+<script>fillCities(document.getElementById("city"));
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
+const b=readBirth("");if(!b)return;const c=chart(b.date,b.lat,b.lon);
+document.getElementById("out").innerHTML=`<div class="big3">${big3HTML(c)}</div><div id="wheelWrap"></div>${tableHTML(c)}`;
+drawWheel(document.getElementById("wheelWrap"),c);
+gsap.from(".big3 .card",{y:40,opacity:0,stagger:.15,duration:.8,ease:"power3.out"});
+document.getElementById("out").scrollIntoView({behavior:"smooth"});});
+</script></body></html>
