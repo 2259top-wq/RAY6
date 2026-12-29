@@ -39,7 +39,7 @@ function drawWheel(el,c){
  const[ax,ay]=pos(c.asc,R+2);h+=`<text x="${ax}" y="${ay}" fill="#f0d48a" font-size="15" font-weight="bold">ASC</text>`;
  h+=`<text x="${C}" y="${C+6}" fill="#a9b0c4" font-size="15" text-anchor="middle">星軌之鏡</text></svg>`;
  el.innerHTML=h;
- if(window.gsap)gsap.from("#wheel",{rotate:-24,opacity:0,scale:.92,duration:1.6,ease:"power3.out"});
+ if(window.gsap)gsap.from("#wheel",{rotate:-12,scale:.96,duration:1.2,ease:"power3.out",clearProps:"transform"});
 }
 const signIdx=lon=>Math.floor(norm(lon)/30);
 function readingCard(title,sym,lon,roleIdx,roleNote){

@@ -30,8 +30,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>gsap.registerPlugin(ScrollTrigger);
-gsap.from(".hero h1",{y:60,opacity:0,duration:1.2,ease:"power3.out"});
-gsap.from(".hero p,.hero .btn",{y:30,opacity:0,stagger:.15,duration:1,delay:.3});
+gsap.from(".hero h1",{y:40,clearProps:"transform",duration:1.2,ease:"power3.out"});
+gsap.from(".hero p,.hero .btn",{y:20,clearProps:"transform",stagger:.15,duration:1,delay:.3});
 gsap.to("#heroBg",{yPercent:14,scale:1.02,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-document.querySelectorAll(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%"}}));
+document.querySelectorAll(".reveal").forEach(el=>gsap.from(el,{y:24,clearProps:"transform",duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%"}}));
 </script></body></html>
