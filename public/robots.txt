@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://2259top-wq.github.io/RAY6/sitemap.xml

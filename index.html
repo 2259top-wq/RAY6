@@ -1,14 +1,37 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>星軌之鏡 ✦ 古典占星計算儀 (Ptolemaic Astrolabe)</title>
-    <meta name="description" content="基於西元二世紀克勞狄烏斯·托勒密所著《占星四書》(Tetrabiblos) 的希臘化古典西洋占星計算儀。提供高精度本命盤解析、雙人合盤及行運預測。" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星軌之鏡｜古典占星計算儀・本命盤・合盤・行運</title>
+<meta name="description" content="用天文引擎真實計算行星位置：太陽、上升、月亮星座，本命盤輪圖、雙人合盤、行運查詢。解讀僅供娛樂參考。">
+<link rel="canonical" href="https://2259top-wq.github.io/RAY6/">
+<meta property="og:title" content="星軌之鏡｜古典占星計算儀"><meta property="og:description" content="真天文計算的本命盤、合盤與行運。"><meta property="og:image" content="https://images.pexels.com/photos/110854/pexels-photo-110854.jpeg?auto=compress&w=1200">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css"></head><body>
+<nav><a class="logo" href="./">星軌<b>之鏡</b></a><div class="links"><a href="./chart.html">本命盤</a><a href="./zodiac.html">12星座</a><a href="./synastry.html">合盤</a><a href="./transit.html">行運</a><a href="./learn.html">占星教室</a></div></nav>
+<header class="hero"><div class="bg" id="heroBg"></div><div class="veil"></div>
+<p class="serif" style="color:var(--gold);letter-spacing:.5em">ASTROLABE</p>
+<h1>你出生那一刻<br>天空的<span class="g">模樣</span></h1>
+<p>不是查表猜星座。用 astronomy-engine 天文引擎，依你的出生日期、時間與地點，真實計算太陽、月亮與八大行星的位置，畫出屬於你的星盤。</p>
+<div><a class="btn" href="./chart.html">免費排我的本命盤</a><a class="btn ghost" href="./zodiac.html">先看12星座</a></div>
+<p style="font-size:.9rem;color:var(--mut)">獅子男？那只是太陽。上升與月亮，才是完整版的你。</p></header>
+<div class="marquee"><div>牡羊 ♈　金牛 ♉　雙子 ♊　巨蟹 ♋　獅子 ♌　處女 ♍　天秤 ♎　天蠍 ♏　射手 ♐　摩羯 ♑　水瓶 ♒　雙魚 ♓　牡羊 ♈　金牛 ♉　雙子 ♊　巨蟹 ♋　獅子 ♌　處女 ♍　天秤 ♎　天蠍 ♏　射手 ♐　摩羯 ♑　水瓶 ♒　雙魚 ♓　</div></div>
+<section><h2 class="reveal">三大主角，先認識自己</h2><p class="sub reveal">多數人只知道太陽星座。但占星師看盤，先看這三個。</p>
+<div class="grid">
+<div class="card reveal"><div class="sym">☉</div><h3>太陽星座</h3><p>核心自我與人生方向。生日決定，查表就知道，也是最表層的一面。</p></div>
+<div class="card reveal"><div class="sym">↑</div><h3>上升星座</h3><p>出生當下東方升起的星座，約每2小時換一個。決定第一印象與人生姿態，沒有出生時間算不準。</p></div>
+<div class="card reveal"><div class="sym">☽</div><h3>月亮星座</h3><p>情緒與安全感。月亮約2.5天換座，私下的你、需要被安慰的方式，都看它。</p></div></div></section>
+<div class="band" style="background-image:url('https://images.pexels.com/photos/998641/pexels-photo-998641.jpeg?auto=compress&w=1920')"><h2 class="reveal">星盤不是命運判決書<br>是一張自我認識的地圖</h2></div>
+<section><h2 class="reveal">本站能算什麼</h2><p class="sub reveal">計算是天文學，解讀是參考。兩件事分開講，不混為一談。</p>
+<div class="grid">
+<div class="card reveal"><img src="https://images.pexels.com/photos/1257860/pexels-photo-1257860.jpeg?auto=compress&w=900" alt="銀河星空"><h3>本命盤</h3><p>十大天體落座、上升、天頂、相位線，輪圖即時生成。</p><a href="./chart.html">去排盤 →</a></div>
+<div class="card reveal"><img src="https://images.pexels.com/photos/355935/pexels-photo-355935.jpeg?auto=compress&w=900" alt="夜空星軌"><h3>雙人合盤</h3><p>兩張盤疊在一起看相位，太陽對月亮、金星對火星，合不合有跡可循。</p><a href="./synastry.html">去合盤 →</a></div>
+<div class="card reveal"><img src="https://images.pexels.com/photos/1366997/pexels-photo-1366997.jpeg?auto=compress&w=900" alt="星空山景"><h3>行運查詢</h3><p>今天行星走到哪、跟你的本命盤形成什麼相位，當日星象一覽。</p><a href="./transit.html">看行運 →</a></div>
+<div class="card reveal"><img src="https://images.pexels.com/photos/847448/pexels-photo-847448.jpeg?auto=compress&w=900" alt="星夜"><h3>占星教室</h3><p>元素、模式、相位、宮位，白話講清楚，不堆術語。</p><a href="./learn.html">去上課 →</a></div></div>
+<div class="note reveal" style="margin-top:40px">誠實說明：行星位置由天文引擎計算，準確度可驗證；星座解讀屬傳統占星文化，僅供娛樂與自我探索參考，不構成醫療、投資或人生重大決策建議。</div></section>
+<footer>星軌之鏡・古典占星計算儀<br>計算引擎 astronomy-engine（MIT）｜圖片 Pexels 免費授權｜解讀僅供娛樂參考</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hero h1",{y:60,opacity:0,duration:1.2,ease:"power3.out"});
+gsap.from(".hero p,.hero .btn",{y:30,opacity:0,stagger:.15,duration:1,delay:.3});
+gsap.to("#heroBg",{yPercent:14,scale:1.02,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+document.querySelectorAll(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%"}}));
+</script></body></html>

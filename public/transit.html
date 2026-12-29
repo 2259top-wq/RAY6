@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行運查詢・今日星象｜星軌之鏡</title><meta name="description" content="查詢任一日期行星位置與今日星象，可對照本命盤看行運相位。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css"></head><body>
+<nav><a class="logo" href="./">星軌<b>之鏡</b></a><div class="links"><a href="./chart.html">本命盤</a><a href="./zodiac.html">12星座</a><a href="./synastry.html">合盤</a><a href="./transit.html">行運</a><a href="./learn.html">占星教室</a></div></nav>
+<section style="padding-top:130px"><h2>行運・今日星象</h2><p class="sub">行星每天都在動。選一個日期，看當天十大天體走到哪個星座；再填出生資料，算行運對本命盤的相位。</p>
+<form class="calc" id="f"><label>查詢日期</label><input type="date" id="qdate">
+<label>出生日期（選填，算行運相位用）</label><input type="date" id="date">
+<label>出生時間</label><input type="time" id="time" value="12:00"><label>出生地點</label><select id="city"></select>
+<button type="submit">查詢星象</button></form><div id="out"></div>
+<div class="note" style="margin-top:36px">位置為天文引擎真實計算；行運解讀僅供娛樂參考。</div></section>
+<footer>星軌之鏡・行運</footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="./assets/app.js"></script>
+<script>fillCities(city);qdate.value=new Date().toISOString().slice(0,10);
+function show(){const q=new Date((qdate.value||new Date().toISOString().slice(0,10))+"T12:00:00+08:00");
+const c=chart(q,25.03,121.56);let h=`<h3 style="text-align:center;margin-top:40px">${qdate.value} 星象</h3>`+tableHTML(c);
+const b=readBirth("");if(b){const n=chart(b.date,b.lat,b.lon);const names={0:"合相",60:"六分相",90:"四分相",120:"三分相",180:"對分相"};let rows="";
+for(const p of c.pts)for(const t of n.pts){let d=Math.abs(p.lon-t.lon);d=Math.min(d,360-d);
+for(const a of[0,60,90,120,180])if(Math.abs(d-a)<3){rows+=`<tr><td>行運 ${p.sym}${p.name}（${signOf(p.lon)[0]}）</td><td>${names[a]}</td><td>本命 ${t.sym}${t.name}（${signOf(t.lon)[0]}）</td></tr>`;break;}}
+h+=`<h3 style="text-align:center">行運 × 本命相位（3度內）</h3><table><tr><th>行運</th><th>相位</th><th>本命</th></tr>${rows||'<tr><td colspan="3">目前無緊密相位</td></tr>'}</table>`;}
+out.innerHTML=h;}
+f.addEventListener("submit",e=>{e.preventDefault();show();out.scrollIntoView({behavior:"smooth"});});
+show();
+</script></body></html>
