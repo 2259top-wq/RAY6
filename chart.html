@@ -13,11 +13,11 @@
 <footer>星軌之鏡・本命盤｜解讀僅供娛樂參考</footer>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="./assets/app.js"></script>
+<script src="./assets/readings.js"></script><script src="./assets/app.js"></script>
 <script>fillCities(document.getElementById("city"));
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
 const b=readBirth("");if(!b)return;const c=chart(b.date,b.lat,b.lon);
-document.getElementById("out").innerHTML=`<div class="big3">${big3HTML(c)}</div><div id="wheelWrap"></div>${tableHTML(c)}`;
+document.getElementById("out").innerHTML=`<div id="wheelWrap"></div>${tableHTML(c)}${fullReadingHTML(c)}`;
 drawWheel(document.getElementById("wheelWrap"),c);
 gsap.from(".big3 .card",{y:40,opacity:0,stagger:.15,duration:.8,ease:"power3.out"});
 document.getElementById("out").scrollIntoView({behavior:"smooth"});});
