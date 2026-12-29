@@ -7,7 +7,13 @@
 <div class="grid"><div class="card reveal"><div class="sym">♈</div><h3>牡羊座</h3><p>3/21–4/19｜火象・開創</p><p>行動派，想到就衝。優點是勇敢直接，課題是耐心。守護星火星。</p></div><div class="card reveal"><div class="sym">♉</div><h3>金牛座</h3><p>4/20–5/20｜土象・固定</p><p>穩重務實，重視感官與安全感。優點是可靠，課題是放下固執。守護星金星。</p></div><div class="card reveal"><div class="sym">♊</div><h3>雙子座</h3><p>5/21–6/20｜風象・變動</p><p>好奇心強，資訊吸收快。優點是靈活，課題是專注。守護星水星。</p></div><div class="card reveal"><div class="sym">♋</div><h3>巨蟹座</h3><p>6/21–7/22｜水象・開創</p><p>情感細膩，重視家與歸屬。優點是體貼，課題是情緒界線。守護星月亮。</p></div><div class="card reveal"><div class="sym">♌</div><h3>獅子座</h3><p>7/23–8/22｜火象・固定</p><p>自信大方，需要舞台與肯定。優點是領導力，課題是聽見別人。守護星太陽。</p></div><div class="card reveal"><div class="sym">♍</div><h3>處女座</h3><p>8/23–9/22｜土象・變動</p><p>細心分析，追求把事情做好。優點是可靠精準，課題是放過自己。守護星水星。</p></div><div class="card reveal"><div class="sym">♎</div><h3>天秤座</h3><p>9/23–10/22｜風象・開創</p><p>重視關係與美感，擅長協調。優點是優雅公正，課題是果斷。守護星金星。</p></div><div class="card reveal"><div class="sym">♏</div><h3>天蠍座</h3><p>10/23–11/21｜水象・固定</p><p>專注深沉，洞察力強。優點是意志堅定，課題是信任與放手。守護星冥王星。</p></div><div class="card reveal"><div class="sym">♐</div><h3>射手座</h3><p>11/22–12/21｜火象・變動</p><p>樂觀自由，愛探索意義。優點是坦率，課題是承諾與細節。守護星木星。</p></div><div class="card reveal"><div class="sym">♑</div><h3>摩羯座</h3><p>12/22–1/19｜土象・開創</p><p>目標導向，耐力驚人。優點是成就力，課題是允許自己休息。守護星土星。</p></div><div class="card reveal"><div class="sym">♒</div><h3>水瓶座</h3><p>1/20–2/18｜風象・固定</p><p>獨立創新，關心群體未來。優點是原創，課題是情感連結。守護星天王星。</p></div><div class="card reveal"><div class="sym">♓</div><h3>雙魚座</h3><p>2/19–3/20｜水象・變動</p><p>同理心強，想像力豐富。優點是慈悲，課題是界線與落地。守護星海王星。</p></div></div>
 <div class="note" style="margin-top:36px">性格描述為傳統占星的概括，僅供娛樂參考。每個人還有上升、月亮與八大行星，單看太陽星座不完整。</div></section>
 <footer>星軌之鏡・12星座圖鑑</footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="./assets/readings.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>gsap.registerPlugin(ScrollTrigger);document.querySelectorAll(".reveal").forEach((el,i)=>gsap.to(el,{opacity:1,y:0,duration:.7,delay:(i%4)*.08,scrollTrigger:{trigger:el,start:"top 90%"}}));</script>
-</body></html>
+<script>document.querySelectorAll(".grid .card").forEach((el,i)=>{const d=SIGN_DATA[i];if(!d)return;
+el.insertAdjacentHTML("beforeend",`<div class="read-row"><h4>太陽在${SIGNS_FALLBACK(i)}</h4><p>${d[1]}</p></div>
+<div class="read-row"><h4>上升在${SIGNS_FALLBACK(i)}</h4><p>${d[2]}</p></div>
+<div class="read-row"><h4>月亮在${SIGNS_FALLBACK(i)}</h4><p>${d[3]}</p></div>
+<p><b>優勢：</b>${d[4]}<br><b>盲點：</b>${d[5]}<br><b>感情：</b>${d[6]}<br><b>事業：</b>${d[7]}<br><b>財運：</b>${d[8]}</p>
+<p class="meta">幸運色 ${d[11]}｜幸運數字 ${d[12]}｜方位 ${d[13]}｜合拍 ${d[14]}座</p>`);});
+function SIGNS_FALLBACK(i){return ["牡羊","金牛","雙子","巨蟹","獅子","處女","天秤","天蠍","射手","摩羯","水瓶","雙魚"][i]+"座"}</script></body></html>

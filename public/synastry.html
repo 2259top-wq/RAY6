@@ -12,18 +12,10 @@
 <div class="note" style="margin-top:36px">相位角度由天文引擎真實位置計算；合不合的解讀僅供娛樂參考，關係好壞看相處，不看星盤判決。</div></section>
 <footer>星軌之鏡・合盤</footer>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-<script src="./assets/app.js"></script>
+<script src="./assets/readings.js"></script><script src="./assets/app.js"></script>
 <script>fillCities(acity);fillCities(bcity);
 f.addEventListener("submit",e=>{e.preventDefault();
 const A=readBirth("a"),B=readBirth("b");if(!A||!B)return;
 const ca=chart(A.date,A.lat,A.lon),cb=chart(B.date,B.lat,B.lon);
-const names={0:"合相",60:"六分相",90:"四分相",120:"三分相",180:"對分相"};
-let rows="",good=0,hard=0;
-for(const p of ca.pts)for(const q of cb.pts){let d=Math.abs(p.lon-q.lon);d=Math.min(d,360-d);
-for(const a of[0,60,90,120,180])if(Math.abs(d-a)<6){const flow=(a===0||a===60||a===120);flow?good++:hard++;
-rows+=`<tr><td>甲 ${p.sym}${p.name}（${signOf(p.lon)[0]}）</td><td>${names[a]}</td><td>乙 ${q.sym}${q.name}（${signOf(q.lon)[0]}）</td><td>${flow?"順流":"摩擦"}</td></tr>`;break;}}
-out.innerHTML=`<h3 style="text-align:center;margin-top:40px">順流相位 ${good} 個・摩擦相位 ${hard} 個</h3>
-<p class="sub">甲太陽${signOf(ca.pts[0].lon)[0]}座／月亮${signOf(ca.pts[1].lon)[0]}座　・　乙太陽${signOf(cb.pts[0].lon)[0]}座／月亮${signOf(cb.pts[1].lon)[0]}座</p>
-<table><tr><th>甲方</th><th>相位</th><th>乙方</th><th>性質</th></tr>${rows||'<tr><td colspan="4">6度容許度內無主要相位</td></tr>'}</table>`;
-out.scrollIntoView({behavior:"smooth"});});
+out.innerHTML=synastryHTML(ca,cb);out.scrollIntoView({behavior:"smooth"});});
 </script></body></html>
